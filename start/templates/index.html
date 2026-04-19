@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LeadGen Pro | Premium Product Intelligence</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    <meta name="description" content="Generate high-quality business leads and product information globally with LeadGen Pro.">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo-container">
+                <h1 class="logo-text">LeadGen Pro</h1>
+                <p class="tagline">Global Product Intelligence & Lead Discovery</p>
+            </div>
+        </header>
+
+        <main class="main-wrapper">
+            <!-- Search Section -->
+            <section class="glass-card">
+                <form id="searchForm" class="search-form">
+                    <div class="input-group">
+                        <label for="pname">Product/Business Name</label>
+                        <div class="input-wrapper">
+                            <input type="text" id="pname" name="pname" placeholder="e.g. Organic Coffee, Law Firms..." required>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="country">Country</label>
+                        <div class="input-wrapper">
+                            <input type="text" id="country" name="country" placeholder="e.g. USA, India, UK..." required>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="sname">State / Province</label>
+                        <div class="input-wrapper">
+                            <input type="text" id="sname" name="sname" placeholder="e.g. California, Karnataka..." required>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="dname">District / City</label>
+                        <div class="input-wrapper">
+                            <input type="text" id="dname" name="dname" placeholder="e.g. Los Angeles, Bangalore..." required>
+                        </div>
+                    </div>
+
+                    <button type="submit" id="searchBtn" class="btn-primary">
+                        <i class="fas fa-search-location"></i>
+                        Scan for Leads
+                    </button>
+                </form>
+            </section>
+
+            <!-- Results Section -->
+            <section class="glass-card results-dashboard">
+                <div class="results-header">
+                    <h2 id="resultsCount" class="results-count">Ready to <span>Scan</span></h2>
+                    <button id="downloadBtn" class="download-btn">
+                        <i class="fas fa-file-excel"></i>
+                        Download Excel
+                    </button>
+                </div>
+
+                <div id="resultsList" class="results-list">
+                    <!-- Results populated by JS -->
+                </div>
+
+                <!-- Empty State -->
+                <div id="emptyState" class="empty-state">
+                    <i class="fas fa-satellite-dish"></i>
+                    <p>Enter search details to begin scouting leads.</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Custom JS -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
